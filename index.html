@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mai Nhiên - Tiệm trang sức hổ phách, vàng 18K, bạc S925 và ngọc trai chế tác thủ công." />
+  <title>Mai Nhiên — Trang sức Hoàng Gia &amp; Hổ Phách</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body id="top">
+  <!-- Canvas hiệu ứng bụi vàng ánh kim 3D (Bài 13 Graphics) -->
+  <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Thanh điều hướng cố định (Semantic HTML5 & Bài 10 Liên kết) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" aria-label="Trang chủ Mai Nhiên">
+        <svg viewBox="0 0 32 32" width="22" height="22">
+          <circle cx="16" cy="7" r="4.8" fill="#F4D9A0" />
+          <circle cx="24.5" cy="13.5" r="4.8" fill="#E8BE72" />
+          <circle cx="21.5" cy="23.5" r="4.8" fill="#C8792C" />
+          <circle cx="10.5" cy="23.5" r="4.8" fill="#E8BE72" />
+          <circle cx="7.5" cy="13.5" r="4.8" fill="#F4D9A0" />
+          <circle cx="16" cy="16" r="3.2" fill="#5B4632" />
+        </svg>
+        <span>MAI NHIÊN</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="#top">Trang chủ</a></li>
+          <li><a href="#cau-chuyen">Giới thiệu</a></li>
+          <li><a href="#san-pham">Sản phẩm</a></li>
+          <li><a href="#qua-tang">Quà tặng</a></li>
+          <li><a href="#tap-chi">Cẩm nang</a></li>
+          <li><a href="#dat-lich">Liên hệ</a></li>
+          <li>
+            <a href="#gio-hang" class="nav-cart-badge">
+              Giỏ hàng <span id="cartCountBadge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PHẦN 1: HERO & KHUNG ẢNH 3D XOAY THEO CHUỘT -->
+    <section class="hero-section">
+      <div class="light-beam" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-kicker">TIỆM TRANG SỨC HỔ PHÁCH &amp; VÀNG 18K</p>
+        <h1 class="hero-title">Mai <em>Nhiên</em></h1>
+        <p class="hero-quote">
+          <em>Ánh vàng tĩnh lặng, giữ lại những khoảnh khắc đẹp nhất.</em>
+        </p>
+        <hr class="royal-divider" />
+        <div class="hero-actions">
+          <a href="#san-pham" class="btn-gold">KHÁM PHÁ BỘ SƯU TẬP</a>
+          <a href="#cau-chuyen" class="btn-outline">SỰ RA ĐỜI MAI NHIÊN</a>
+        </div>
+      </div>
+
+      <div class="hero-3d-stage" id="hero3dStage" title="Rê chuột để xoay khung ảnh 3D">
+        <div class="hero-3d-frame" id="hero3dFrame">
+          <img
+            src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80"
+            alt="Trang sức vàng 18K và hổ phách Mai Nhiên"
+          />
+          <div class="frame-caption">
+            <span>ROYAL HERITAGE</span>
+            <strong>Chế tác thủ công từ 2024</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: CÂU CHUYỆN MAI NHIÊN & SỰ RA ĐỜI -->
+    <section id="cau-chuyen" class="section-container story-section">
+      <div class="section-header">
+        <span class="ornament">❖</span>
+        <h2>Câu chuyện <em>Mai Nhiên</em></h2>
+      </div>
+
+      <div class="story-layout">
+        <article class="story-main">
+          <h3>Sự ra đời &amp; Vì sao là hổ phách?</h3>
+          <p>
+            <strong>Mai Nhiên</strong> ra đời từ niềm say mê vẻ đẹp trầm ấm của những giọt nhựa thông hóa thạch triệu năm kết hợp cùng nghệ thuật kim hoàn cổ điển. <em>Mai</em> là sắc vàng rạng rỡ của ngày đầu xuân; <em>Nhiên</em> là sự thuận theo tự nhiên, tinh khôi và không gượng ép.
+          </p>
+          <p>
+            Mai Nhiên mang nghĩa ngày mai bình yên. Mỗi món trang sức là một <mark>mảnh thời gian được giữ lại</mark>: hổ phách hình thành từ nhựa cây hóa thạch hàng chục triệu năm, mang sắc mật ong ấm áp trên làn da.
+          </p>
+          <p>
+            Thành phần gần đúng: <strong>C<sub>10</sub>H<sub>16</sub>O</strong>. Xưởng chế tác rộng 25 m<sup>2</sup>, mỗi thiết kế chỉ làm một số lượng nhỏ để giữ trọn sự tinh xảo.
+          </p>
+          <p>
+            <u>Ưu đãi thành viên:</u> giảm <del>5%</del> <ins><strong>giảm 10%</strong></ins> cho khách quay lại<sup>*</sup>.
+          </p>
+
+          <div class="process-box">
+            <h4>Quy trình chế tác thủ công</h4>
+            <ol class="royal-ol">
+              <li>Chọn viên hổ phách thô có độ trong và vân mật ong tự nhiên.</li>
+              <li>Phác thảo bản vẽ cổ điển và đúc khung vàng 18K / bạc S925.</li>
+              <li>Mài, gắn đá và đánh bóng thủ công từng chi tiết nhỏ.</li>
+              <li>Kiểm định chất lượng, khắc tên theo yêu cầu và đóng hộp.</li>
+            </ol>
+          </div>
+
+          <!-- Bảng chọn size nhẫn (Bài 9: table, thead, tbody, tr, th, td) -->
+          <div class="size-table-block">
+            <h4>Bảng chọn size nhẫn tiêu chuẩn</h4>
+            <table class="royal-table">
+              <caption><small>Đo chu vi ngón tay bằng sợi chỉ để chọn đúng kích cỡ</small></caption>
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Chu vi (mm)</th>
+                  <th>Đường kính (mm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Size 6</strong></td>
+                  <td>46,5 mm</td>
+                  <td>14,8 mm</td>
+                </tr>
+                <tr>
+                  <td><strong>Size 7</strong></td>
+                  <td>49,0 mm</td>
+                  <td>15,6 mm</td>
+                </tr>
+                <tr>
+                  <td><strong>Size 8</strong></td>
+                  <td>51,8 mm</td>
+                  <td>16,5 mm</td>
+                </tr>
+                <tr>
+                  <td><strong>Size 9</strong></td>
+                  <td>54,4 mm</td>
+                  <td>17,3 mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="story-sidebar tilt-3d">
+          <h3>Thuật ngữ cần biết</h3>
+          <dl class="royal-dl">
+            <dt>Hổ phách</dt>
+            <dd>Nhựa cây hóa thạch, màu vàng cam ấm áp, nhẹ và êm khi đeo.</dd>
+            <dt>Vàng 18K</dt>
+            <dd>Vàng chứa 75% vàng nguyên chất, bền màu và sáng bóng sang trọng.</dd>
+            <dt>Carat</dt>
+            <dd>Đơn vị khối lượng đá quý, 1 carat = 0,2 gram.</dd>
+            <dt>Bạc S925</dt>
+            <dd>Hợp kim bạc 92,5% cao cấp được phủ lớp mạ vàng chống xỉn.</dd>
+          </dl>
+
+          <hr class="sidebar-divider" />
+
+          <h3>Chất liệu chúng tôi dùng</h3>
+          <ul class="royal-ul">
+            <li>Hổ phách tự nhiên chọn lọc</li>
+            <li>Vàng 14K và 18K chuẩn tuổi</li>
+            <li>Bạc S925 mạ vàng ánh kim</li>
+            <li>Ngọc trai nước ngọt tự nhiên</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: BỘ SƯU TẬP 8 SẢN PHẨM ĐA DẠNG -->
+    <section id="san-pham" class="section-container products-section">
+      <div class="section-header">
+        <span class="ornament">❖</span>
+        <h2>Bộ sưu tập <em>Hoàng Gia</em></h2>
+        <p class="section-desc">8 thiết kế độc bản — chọn kiểu dáng và thêm vào giỏ hàng để nhận ưu đãi tự động.</p>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Nhẫn Elegance" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">01 · RING COLLECTION</span>
+            <h3>Nhẫn Elegance</h3>
+            <p class="material-label">Vàng 18K</p>
+            <p class="product-price">2.500.000đ</p>
+            <label class="style-label" for="style-1">Kiểu dáng</label>
+            <select id="style-1" class="style-select">
+              <option value="Classic Gold">Classic Gold</option>
+              <option value="Amber Honey">Amber Honey</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Nhẫn Elegance" data-price="2500000" data-select="style-1">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Dây chuyền Grace" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">02 · PENDANT COLLECTION</span>
+            <h3>Dây chuyền Grace</h3>
+            <p class="material-label">Bạc S925</p>
+            <p class="product-price">850.000đ</p>
+            <label class="style-label" for="style-2">Kiểu dáng</label>
+            <select id="style-2" class="style-select">
+              <option value="Heart Pendant">Heart Pendant</option>
+              <option value="Amber Drop">Amber Drop</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Dây chuyền Grace" data-price="850000" data-select="style-2">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Lắc tay Serenity" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">03 · BRACELET COLLECTION</span>
+            <h3>Lắc tay Serenity</h3>
+            <p class="material-label">Bạc S925</p>
+            <p class="product-price">650.000đ</p>
+            <label class="style-label" for="style-3">Kiểu dáng</label>
+            <select id="style-3" class="style-select">
+              <option value="Golden Charm">Golden Charm</option>
+              <option value="Silk Chain">Silk Chain</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Lắc tay Serenity" data-price="650000" data-select="style-3">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Bông tai Lumière" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">04 · EARRING COLLECTION</span>
+            <h3>Bông tai Lumière</h3>
+            <p class="material-label">Vàng 18K</p>
+            <p class="product-price">1.200.000đ</p>
+            <label class="style-label" for="style-4">Kiểu dáng</label>
+            <select id="style-4" class="style-select">
+              <option value="Golden Pearl">Golden Pearl</option>
+              <option value="Morning Dew">Morning Dew</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Bông tai Lumière" data-price="1200000" data-select="style-4">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=600&q=80" alt="Vòng cổ Aurora" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">05 · NECKLACE COLLECTION</span>
+            <h3>Vòng cổ Aurora</h3>
+            <p class="material-label">Vàng 18K</p>
+            <p class="product-price">1.850.000đ</p>
+            <label class="style-label" for="style-5">Kiểu dáng</label>
+            <select id="style-5" class="style-select">
+              <option value="SunLight">SunLight</option>
+              <option value="Royal Glow">Royal Glow</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Vòng cổ Aurora" data-price="1850000" data-select="style-5">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=600&q=80" alt="Ngọc trai Pearl" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">06 · PEARL COLLECTION</span>
+            <h3>Ngọc trai Pearl</h3>
+            <p class="material-label">Bạc S925</p>
+            <p class="product-price">1.450.000đ</p>
+            <label class="style-label" for="style-6">Kiểu dáng</label>
+            <select id="style-6" class="style-select">
+              <option value="White Pearl">White Pearl</option>
+              <option value="Champagne Pearl">Champagne Pearl</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Ngọc trai Pearl" data-price="1450000" data-select="style-6">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" alt="Vòng tay Celeste" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">07 · BANGLE COLLECTION</span>
+            <h3>Vòng tay Celeste</h3>
+            <p class="material-label">Vàng 18K</p>
+            <p class="product-price">2.100.000đ</p>
+            <label class="style-label" for="style-7">Kiểu dáng</label>
+            <select id="style-7" class="style-select">
+              <option value="Golden Shine">Golden Shine</option>
+              <option value="Honey Amber">Honey Amber</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Vòng tay Celeste" data-price="2100000" data-select="style-7">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card tilt-3d">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=600&q=80" alt="Nhẫn Crystal" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="collection-code">08 · GEM COLLECTION</span>
+            <h3>Nhẫn Crystal</h3>
+            <p class="material-label">Bạc S925</p>
+            <p class="product-price">990.000đ</p>
+            <label class="style-label" for="style-8">Kiểu dáng</label>
+            <select id="style-8" class="style-select">
+              <option value="Blue Crystal">Blue Crystal</option>
+              <option value="Amber Quartz">Amber Quartz</option>
+            </select>
+            <button type="button" class="btn-add-cart" data-name="Nhẫn Crystal" data-price="990000" data-select="style-8">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: QUÀ TẶNG VÀ ƯU ĐÃI -->
+    <section id="qua-tang" class="section-container gifts-section">
+      <div class="section-header">
+        <span class="hero-kicker">A GIFT OF LOVE</span>
+        <h2>Quà tặng và <em>ưu đãi</em></h2>
+        <p class="section-desc">Trao gửi yêu thương bằng những món quà tinh tế</p>
+      </div>
+
+      <div class="gifts-grid">
+        <div class="gift-card tilt-3d">
+          <span class="gift-icon">❖</span>
+          <h3>Golden Gift Set</h3>
+          <p>Hộp quà cao cấp và thiệp chúc mừng</p>
+          <p class="discount-highlight">Giảm 10%</p>
+          <p class="gift-sub">Tặng túi giấy thương hiệu Mai Nhiên</p>
+        </div>
+
+        <div class="gift-card featured-gift tilt-3d">
+          <span class="gift-icon">♡</span>
+          <h3>Elegant Couple Set</h3>
+          <p>Khi mua từ 2 sản phẩm bất kỳ</p>
+          <p class="discount-highlight">Giảm 15%</p>
+          <p class="gift-sub">Tặng hộp quà đôi và thiệp viết tay</p>
+        </div>
+
+        <div class="gift-card tilt-3d">
+          <span class="gift-icon">✦</span>
+          <h3>Luxury Collection</h3>
+          <p>Khi mua từ 3 sản phẩm bất kỳ</p>
+          <p class="discount-highlight">Giảm 20%</p>
+          <p class="gift-sub">Tặng hộp quà đặc biệt</p>
+        </div>
+      </div>
+      <p class="gift-footnote">* Ưu đãi được tự động áp dụng trực tiếp vào giỏ hàng của bạn.</p>
+    </section>
+
+    <!-- PHẦN 5: GIỎ HÀNG CỦA BẠN -->
+    <section id="gio-hang" class="section-container cart-section">
+      <div class="section-header">
+        <span class="hero-kicker">YOUR SELECTION</span>
+        <h2>Giỏ hàng <em>của bạn</em></h2>
+      </div>
+
+      <div class="cart-box">
+        <p class="cart-count-line">Số lượng sản phẩm: <strong id="cartTotalQty">0</strong></p>
+        <ul id="cartItemsList" class="cart-items-list">
+          <li class="empty-cart-msg">Giỏ hàng đang trống. Hãy chọn mẫu trang sức phía trên nhé!</li>
+        </ul>
+
+        <div class="cart-summary">
+          <p>Tạm tính: <strong id="cartSubtotal">0đ</strong></p>
+          <p>Ưu đãi: <strong id="cartDiscount">0đ</strong></p>
+          <p class="cart-final">Thành tiền: <span id="cartTotal">0đ</span></p>
+          <p id="cartPromoNote" class="cart-promo-note"></p>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" id="clearCartBtn" class="btn-dark-pill">Xóa toàn bộ giỏ hàng</button>
+          <a href="#dat-lich" class="btn-gold">ĐẶT GIỮ MẪU TẠI TIỆM</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 6: TẠP CHÍ & LIÊN KẾT LIÊN QUAN -->
+    <section id="tap-chi" class="section-container magazine-section">
+      <div class="section-header">
+        <span class="ornament">❖</span>
+        <h2>Tạp chí &amp; <em>liên kết liên quan</em></h2>
+      </div>
+
+      <div class="magazine-grid">
+        <article class="mag-card tilt-3d">
+          <h3>Hổ phách là gì?</h3>
+          <p>Tìm hiểu nguồn gốc nhựa cây hóa thạch và lịch sử chế tác hàng triệu năm.</p>
+          <a href="https://vi.wikipedia.org/wiki/H%E1%BB%95_ph%C3%A1ch" target="_blank" rel="noopener noreferrer" class="mag-link">
+            Đọc trên Wikipedia →
+          </a>
+        </article>
+
+        <article class="mag-card tilt-3d">
+          <h3>Vàng &amp; kim loại quý</h3>
+          <p>Vì sao vàng luôn là chất liệu biểu tượng của trang sức hoàng gia.</p>
+          <a href="https://vi.wikipedia.org/wiki/V%C3%A0ng" target="_blank" rel="noopener noreferrer" class="mag-link">
+            Đọc về vàng →
+          </a>
+        </article>
+
+        <article class="mag-card tilt-3d">
+          <h3>Tiffany &amp; Co.</h3>
+          <p>Nguồn cảm hứng thiết kế tinh giản, thanh lịch của Mai Nhiên.</p>
+          <a href="https://www.tiffany.com" target="_blank" rel="noopener noreferrer" class="mag-link">
+            Xem trang Tiffany →
+          </a>
+        </article>
+
+        <article class="mag-card tilt-3d">
+          <h3>Học về đá quý (GIA)</h3>
+          <p>Viện Đá quý Hoa Kỳ — hệ thống kiến thức và kiểm định chuẩn quốc tế.</p>
+          <a href="https://www.gia.edu/amber" target="_blank" rel="noopener noreferrer" class="mag-link">
+            Truy cập GIA →
+          </a>
+        </article>
+      </div>
+
+      <p class="related-bar">
+        <strong>Liên kết khác:</strong>
+        <a href="https://www.pnj.com.vn" target="_blank" rel="noopener noreferrer">PNJ</a>
+        <span>·</span>
+        <a href="#cau-chuyen">Về phần Giới thiệu</a>
+        <span>·</span>
+        <a href="mailto:xinchao@mainhien.example">Gửi email cho tiệm</a>
+        <span>·</span>
+        <a href="#top">Lên đầu trang</a>
+      </p>
+    </section>
+
+    <!-- PHẦN 7: ĐẶT LỊCH & BẢN ĐỒ KHUNG NỘI TUYẾN IFRAME (BÀI 11 & 12 SGK) -->
+    <section id="dat-lich" class="section-container booking-section">
+      <div class="section-header">
+        <span class="ornament">❖</span>
+        <h2>Đặt lịch <em>tư vấn &amp; ghé tiệm</em></h2>
+      </div>
+
+      <div class="booking-split">
+        <form id="bookingForm" class="royal-form">
+          <fieldset>
+            <legend>Thông tin khách hàng</legend>
+            <div class="form-group">
+              <label for="fullName">Họ và tên *</label>
+              <input type="text" id="fullName" placeholder="Nhập họ tên của bạn" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại *</label>
+              <input type="tel" id="phone" placeholder="09xx xxx xxx" required />
+            </div>
+            <div class="form-group">
+              <label for="visitDate">Ngày hẹn đến tiệm</label>
+              <input type="date" id="visitDate" />
+            </div>
+            <div class="form-group">
+              <label for="note">Ghi chú khắc tên / size nhẫn</label>
+              <textarea id="note" rows="3" placeholder="Ví dụ: Khắc tên Mai Nhiên bên trong nhẫn size 7..."></textarea>
+            </div>
+            <button type="submit" class="btn-gold">XÁC NHẬN ĐẶT LỊCH</button>
+          </fieldset>
+        </form>
+
+        <div class="store-map-box">
+          <h3>Tiệm Trang Sức Mai Nhiên</h3>
+          <p><strong>Địa chỉ:</strong> Số 12, phố Hoa Mai, Hà Nội <em>(địa chỉ minh họa)</em></p>
+          <p><strong>Giờ mở cửa:</strong> 9:00 – 21:00 tất cả các ngày trong tuần</p>
+          <!-- Khung nội tuyến iframe chuẩn Bài 11 SGK, hiển thị mượt cả khi offline -->
+          <iframe
+            title="Bản đồ tiệm trang sức Mai Nhiên"
+            srcdoc="<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 55% 45%,#6e4a27 0%,#3a2615 70%,#24170c 100%);font-family:sans-serif;color:#f4d9a0;overflow:hidden;position:relative}.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(244,217,160,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,217,160,.12) 1px,transparent 1px);background-size:34px 34px}.road-h{position:absolute;top:52%;left:0;right:0;height:18px;background:rgba(244,217,160,.14);border-block:1px dashed rgba(244,217,160,.35);display:flex;align-items:center;padding-left:14px;font-size:11px;letter-spacing:1px}.road-v{position:absolute;top:0;bottom:0;left:64%;width:16px;background:rgba(244,217,160,.1);border-inline:1px dashed rgba(244,217,160,.28)}.badge{position:absolute;top:12px;left:12px;background:rgba(24,14,7,.85);border:1px solid rgba(244,217,160,.45);padding:5px 12px;border-radius:99px;font-size:11px;letter-spacing:1px}.pin{position:relative;z-index:2;text-align:center}.dot{width:18px;height:18px;margin:0 auto 6px;border-radius:50%;background:#f4d9a0;border:3px solid #c8792c;box-shadow:0 0 0 10px rgba(244,217,160,.22)}.label{background:#221409;border:1px solid #f4d9a0;color:#fff8eb;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:600}.sub{position:absolute;bottom:10px;font-size:11px;color:#e6d5bc}</style></head><body><div class='grid'></div><div class='road-h'>PHỐ HOA MAI</div><div class='road-v'></div><div class='badge'>✦ BẢN ĐỒ VỊ TRÍ CỬA HÀNG</div><div class='pin'><div class='dot'></div><div class='label'>Mai Nhiên Jewelry · Số 12</div></div><div class='sub'>Mở cửa 9:00 – 21:00 · Khu vực trung tâm</div></body></html>"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHÂN TRANG & THẺ AUDIO (Bài 11) -->
+  <footer class="site-footer">
+    <p class="footer-brand">MAI NHIÊN</p>
+    <p>© 2026 Mai Nhiên Jewelry. Bài thực hành thiết kế web Tin học 12.</p>
+    <audio id="bgAudioTag" controls loop preload="none">
+      <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg" />
+      Trình duyệt không hỗ trợ thẻ audio.
+    </audio>
+  </footer>
+
+  <!-- Nút bật/tắt nhạc nổi góc phải dưới -->
+  <button type="button" id="musicToggleBtn" class="music-fab" aria-pressed="false">
+    <span>♪</span>
+    <span id="musicBtnLabel">Nhạc: Tắt</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
